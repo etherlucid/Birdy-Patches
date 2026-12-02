@@ -10,6 +10,10 @@ import app.tvpatches.patches.youtubetv.shared.Constants.COMPATIBILITY_YOUTUBE_TV
  * background while the TV is still starting up. On TVs with 1 GB of RAM this slows the start and
  * the process is usually killed by the TV's memory manager a few seconds later anyway.
  * Removing the BOOT_COMPLETED filters keeps the app closed until the user opens it.
+ *
+ * The RECEIVE_BOOT_COMPLETED permission itself stays: on Google TV devices (AMATI_EXPERIENCE)
+ * MainActivity.onStop schedules a persisted recommendations job, and JobScheduler rejects a
+ * persisted job without that permission, which crashes the app every time it is left.
  */
 @Suppress("unused")
 val disableStartOnBootPatch = resourcePatch(
@@ -28,10 +32,6 @@ val disableStartOnBootPatch = resourcePatch(
             )
             manifest.elements("action")
                 .filter { it.attribute("android:name") in bootActions }
-                .toList()
-                .forEach { it.remove() }
-            manifest.elements("uses-permission")
-                .filter { it.attribute("android:name") == "android.permission.RECEIVE_BOOT_COMPLETED" }
                 .toList()
                 .forEach { it.remove() }
         }
