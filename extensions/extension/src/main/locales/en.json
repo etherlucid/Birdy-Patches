@@ -59,6 +59,8 @@
   "player.related.summary": "Hides the videos row below the player",
   "player.show_pip.title": "Show Picture-in-Picture (PiP) button",
   "player.show_pip.summary": "Adds a PiP button to the player controls bar",
+  "player.background_play.title": "Play in the background",
+  "player.background_play.summary": "Keeps the audio playing when you leave the app during a video. Restart the app after turning it on.",
   "sponsor.prompt_all.title": "Prompt to skip all segments",
   "sponsor.prompt_all.summary": "Show an on-screen prompt to press OK to skip instead of automatically skipping",
   "sponsor.prompt.action": "Press OK to skip: ",

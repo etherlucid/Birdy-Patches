@@ -59,6 +59,8 @@
   "player.related.summary": "إخفاء صف الفيديوهات أسفل المشغل",
   "player.show_pip.title": "إظهار زر صورة داخل صورة (PiP)",
   "player.show_pip.summary": "إضافة زر PiP إلى شريط أزرار المشغل",
+  "player.background_play.title": "التشغيل في الخلفية",
+  "player.background_play.summary": "يواصل تشغيل الصوت عند مغادرة التطبيق أثناء الفيديو. أعد تشغيل التطبيق بعد تفعيله.",
   "sponsor.prompt_all.title": "السؤال قبل التخطي لجميع المقاطع",
   "sponsor.prompt_all.summary": "إظهار إشعار على الشاشة للضغط على OK للتخطي بدلاً من التخطي التلقائي",
   "sponsor.prompt.action": "اضغط OK للتخطي: ",

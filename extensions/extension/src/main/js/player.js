@@ -150,14 +150,15 @@
         });
     }
 
-    youtv.feature({
+    var feature = youtv.feature({
         id: "player",
         nameKey: "feature.player.name",
         summaryKey: "feature.player.summary",
         defaultEnabled: true,
         settings: BUTTONS.map(function (b) { return { key: b.key, titleKey: b.titleKey, default: false }; }).concat([
             { key: "related", titleKey: "player.related.title", summaryKey: "player.related.summary", default: false },
-            { key: "show_pip", titleKey: "player.show_pip.title", summaryKey: "player.show_pip.summary", default: false }
+            { key: "show_pip", titleKey: "player.show_pip.title", summaryKey: "player.show_pip.summary", default: false },
+            { key: "background_play", titleKey: "player.background_play.title", summaryKey: "player.background_play.summary", default: false }
         ]),
         onResponse: function (response, settings) {
             var controls = response.transportControls && response.transportControls.transportControlsRenderer;
@@ -169,4 +170,77 @@
             if (removed) youtv.report("player: removed " + removed + " button(s)");
         }
     });
+
+    // Called by BackgroundPlay.java when the video surface changes while playing in the background
+    // (Android destroys it when the app is hidden and creates a new one when it is back): Cobalt
+    // tears the video decoder down with the old surface, so the video is reloaded at the same
+    // position to build a new decoder on the current surface.
+    window.birdyBackgroundPlayResume = function () {
+        try {
+            var player = document.getElementById("movie_player") || document.querySelector(".html5-video-player");
+            if (!player || typeof player.loadVideoById !== "function" || typeof player.getVideoData !== "function") {
+                youtv.report("bgplay: no player to reload");
+                return;
+            }
+            var data = player.getVideoData() || {};
+            if (!data.video_id) return;
+            var video = document.querySelector("video");
+            var paused = !!(video && video.paused);
+            var start = typeof player.getCurrentTime === "function" ? player.getCurrentTime() : 0;
+            var isLive = !!data.isLive;
+            player.loadVideoById(isLive ? { videoId: data.video_id } : { videoId: data.video_id, startSeconds: start });
+            if (paused && typeof player.pauseVideo === "function") {
+                setTimeout(function () { player.pauseVideo(); }, 500);
+            }
+            youtv.report("bgplay: reloaded " + data.video_id + " at " + Math.round(start) + "s");
+        } catch (e) {
+            youtv.report("bgplay: reload failed: " + e);
+        }
+    };
+
+    // Background play: while the app plays in the background, YouTube is told the page is still
+    // visible and focused (no visibilitychange, blur or pagehide), so it keeps playing.
+    if (!window.birdyBackgroundPlaySetActive) {
+        var docProto = typeof Document !== "undefined" ? Document.prototype : null;
+        var original = {};
+        if (docProto) ["visibilityState", "hidden", "webkitVisibilityState", "webkitHidden"].forEach(function (name) {
+            var d = Object.getOwnPropertyDescriptor(docProto, name);
+            if (!d || !d.get) return;
+            original[name] = d.get;
+            try {
+                Object.defineProperty(document, name, {
+                    configurable: true,
+                    get: function () {
+                        if (window.__birdyBackgroundActive) return /State$/.test(name) ? "visible" : false;
+                        return original[name].call(document);
+                    }
+                });
+            } catch (e) {}
+        });
+        ["visibilitychange", "webkitvisibilitychange", "blur", "pagehide", "freeze"].forEach(function (type) {
+            var block = function (e) { if (window.__birdyBackgroundActive) e.stopImmediatePropagation(); };
+            try {
+                document.addEventListener(type, block, true);
+                window.addEventListener(type, block, true);
+            } catch (e) {}
+        });
+        window.birdyBackgroundPlaySetActive = function (active) {
+            window.__birdyBackgroundActive = !!active;
+        };
+    }
+
+    // Background play: tell the app (BackgroundPlay.java) whether the switch is on. The app itself
+    // checks that audio is playing when it is left. The scripts are injected again on every page
+    // load, and youtv.feature() returns nothing for an id it already has, so only the first copy runs.
+    var backgroundPlayReported = null;
+    if (feature && !window.__birdyBackgroundPlayTimer) window.__birdyBackgroundPlayTimer = setInterval(function () {
+        var enabled = false;
+        try {
+            enabled = !!(feature.enabled() && feature.settings.get("background_play"));
+        } catch (e) {}
+        if (enabled !== backgroundPlayReported) {
+            backgroundPlayReported = enabled;
+            youtv.report("@bgplay " + (enabled ? "1" : "0"));
+        }
+    }, 1000);
 })();

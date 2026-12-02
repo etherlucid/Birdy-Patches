@@ -51,6 +51,8 @@ public final class TvScripts {
                 PipHelper.setPipEnabled("1".equals(message.substring(5).trim()));
             } else if (message.startsWith("@playing ")) {
                 PipHelper.setVideoPlaying("1".equals(message.substring(9).trim()));
+            } else if (message.startsWith("@bgplay ")) {
+                BackgroundPlay.setEnabled("1".equals(message.substring(8).trim()));
             } else if (message.equals("@enterpip")) {
                 PipHelper.enterPipNow();
             } else if (message.startsWith(NetBridge.REQUEST_PREFIX)) {

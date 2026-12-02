@@ -32,7 +32,8 @@
         { key: "report", titleKey: "player.report.title" },
         { key: "stats", titleKey: "player.stats.title" },
         { key: "related", titleKey: "player.related.title", summaryKey: "player.related.summary" },
-        { key: "show_pip", titleKey: "player.show_pip.title", summaryKey: "player.show_pip.summary", defaultVal: false }
+        { key: "show_pip", titleKey: "player.show_pip.title", summaryKey: "player.show_pip.summary", defaultVal: false },
+        { key: "background_play", titleKey: "player.background_play.title", summaryKey: "player.background_play.summary", defaultVal: false }
     ];
 
     var TOPIC_TABS = [

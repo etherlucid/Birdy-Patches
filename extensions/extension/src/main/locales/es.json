@@ -59,6 +59,8 @@
   "player.related.summary": "Oculta la fila de videos debajo del reproductor",
   "player.show_pip.title": "Mostrar botón de Imagen en imagen (PiP)",
   "player.show_pip.summary": "Añade un botón PiP a los controles del reproductor",
+  "player.background_play.title": "Reproducir en segundo plano",
+  "player.background_play.summary": "Sigue reproduciendo el audio al salir de la app durante un video. Reinicia la app después de activarlo.",
   "sponsor.prompt_all.title": "Preguntar antes de saltar por defecto",
   "sponsor.prompt_all.summary": "Muestra un aviso en pantalla para pulsar OK en lugar de saltar automáticamente",
   "sponsor.prompt.action": "Pulsa OK para saltar: ",
