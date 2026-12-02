@@ -75,9 +75,9 @@ All in-app features are configured from the **BirdyTV** section inside YouTube T
 ## 🩹 Patches
 
 <!-- PATCHES_START EXPANDED -->
-> **[v2.0.13](https://github.com/BIRDY141/Birdy-Patches/releases/tag/v2.0.13)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;8 patches total
+> **[v2.1.0](https://github.com/etherlucid/Birdy-Patches/releases/tag/v2.1.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;9 patches total
 <details open>
-<summary>📦 YouTube for Android TV&nbsp;&nbsp;•&nbsp;&nbsp;7 patches</summary>
+<summary>📦 YouTube for Android TV&nbsp;&nbsp;•&nbsp;&nbsp;8 patches</summary>
 <br>
 
 **Package name:** `com.google.android.youtube.tv`
@@ -89,6 +89,7 @@ All in-app features are configured from the **BirdyTV** section inside YouTube T
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
+| [Background play](#background-play) | Keeps the audio playing when you leave the app during a video. Turn it on in BirdyTV > Player, then restart the app. |  |
 | [BirdyTV settings and scripts](#birdytv-settings-and-scripts) | Adds a "BirdyTV" settings menu to YouTube TV. |  |
 | [Custom branding](#custom-branding) | Changes the app name, icon, TV banner and the logo inside the app to BirdyTV's (or another name). | • App name |
 | [Disable start on boot](#disable-start-on-boot) | Keeps the app (and MicroG-RE) from starting in the background when the TV is switched on. |  |

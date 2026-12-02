@@ -1,3 +1,13 @@
+## [2.1.0](https://github.com/etherlucid/Birdy-Patches/compare/v2.0.13...v2.1.0) (2026-12-02)
+
+### ✨ New Features
+
+* **player:** add background play ([c9ba045](https://github.com/etherlucid/Birdy-Patches/commit/c9ba045841232e6716ca089eba0692ded5e20614))
+
+### 🐛 Bug Fixes
+
+* **boot:** keep RECEIVE_BOOT_COMPLETED so leaving the app does not crash ([6859263](https://github.com/etherlucid/Birdy-Patches/commit/6859263d9980125248988e290b53d3a2f40ba87a))
+
 ## [2.0.13](https://github.com/BIRDY141/Birdy-Patches/compare/v2.0.12...v2.0.13) (2026-11-28)
 
 ### 🐛 Bug Fixes
